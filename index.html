@@ -1,0 +1,1936 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinguaPrime — Kursus Bahasa Inggris #1</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { inter: ["Inter", "sans-serif"] },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #030304;
+        color: #fff;
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #030304;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #f97316;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      section[id] {
+        scroll-margin-top: 80px;
+      }
+
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .gradient-text {
+        background: linear-gradient(to bottom, #ffffff 0%, #a1a1aa 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .gradient-text-orange {
+        background: linear-gradient(
+          135deg,
+          #f97316 0%,
+          #fb923c 50%,
+          #fbbf24 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      .glass-hover {
+        transition: all 300ms ease;
+      }
+      .glass-hover:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(249, 115, 22, 0.3);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes pulse-glow-wa {
+        0%,
+        100% {
+          box-shadow: 0 0 15px rgba(37, 211, 102, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 30px rgba(37, 211, 102, 0.6);
+        }
+      }
+
+      .wa-btn {
+        background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+        transition: all 300ms ease;
+      }
+      .wa-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(37, 211, 102, 0.4);
+      }
+
+      .wa-float {
+        animation: pulse-glow-wa 2s ease-in-out infinite;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      .course-accent {
+        position: relative;
+      }
+      .course-accent::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #f97316, #fb923c, #fbbf24);
+        border-radius: 999px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 500ms ease;
+      }
+      .course-accent:hover::before {
+        transform: scaleX(1);
+      }
+
+      .testimonial-card {
+        transition: all 300ms ease;
+      }
+      .testimonial-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(249, 115, 22, 0.2);
+      }
+
+      .popular-glow {
+        box-shadow:
+          0 0 40px rgba(249, 115, 22, 0.15),
+          inset 0 1px 0 rgba(249, 115, 22, 0.3);
+      }
+
+      .mobile-nav {
+        transform: translateX(100%);
+        transition: transform 300ms ease;
+      }
+      .mobile-nav.open {
+        transform: translateX(0);
+      }
+
+      .toast {
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 400ms ease;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .stat-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(249, 115, 22, 0.05) 0%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 500ms;
+      }
+      .stat-card:hover::before {
+        opacity: 1;
+      }
+
+      /* Animated counter */
+      .count-up {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Countdown glass cards */
+      .countdown-unit {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 12px 18px;
+        min-width: 72px;
+        transition: all 300ms ease;
+      }
+      .countdown-unit:hover {
+        border-color: rgba(249, 115, 22, 0.3);
+      }
+
+      /* Testimonial quote icon */
+      .testimonial-quote {
+        position: absolute;
+        top: -12px;
+        left: 24px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: bold;
+        color: white;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      }
+
+      /* Gradient accent line under hero title */
+      .hero-accent-line {
+        width: 80px;
+        height: 4px;
+        margin: 24px auto 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #f97316, #fb923c, #fbbf24);
+      }
+
+      /* Pricing toggle animation */
+      .pricing-feature:hover {
+        background: rgba(249, 115, 22, 0.05);
+        border-radius: 8px;
+        padding-left: 4px;
+      }
+      .pricing-feature {
+        transition: all 200ms ease;
+      }
+    </style>
+  </head>
+  <body class="font-inter">
+    <!-- ==================== NAVBAR ==================== -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between"
+      >
+        <a href="#hero" class="flex items-center gap-2">
+          <div
+            class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center"
+          >
+            <span class="text-white font-bold text-sm">L</span>
+          </div>
+          <span class="text-white font-semibold text-lg tracking-tight"
+            >Lingua<span class="text-orange-500">Prime</span></span
+          >
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#about"
+            class="text-zinc-400 hover:text-white text-sm transition-colors duration-150"
+            >Tentang</a
+          >
+          <a
+            href="#programs"
+            class="text-zinc-400 hover:text-white text-sm transition-colors duration-150"
+            >Program</a
+          >
+          <a
+            href="#features"
+            class="text-zinc-400 hover:text-white text-sm transition-colors duration-150"
+            >Keunggulan</a
+          >
+          <a
+            href="#testimonials"
+            class="text-zinc-400 hover:text-white text-sm transition-colors duration-150"
+            >Testimoni</a
+          >
+          <a
+            href="#pricing"
+            class="text-zinc-400 hover:text-white text-sm transition-colors duration-150"
+            >Harga</a
+          >
+        </div>
+
+        <div class="hidden md:block">
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20untuk%20mendaftar."
+            target="_blank"
+            class="wa-btn px-5 py-2.5 rounded-full text-sm font-medium text-white inline-flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.348.447-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            Daftar Sekarang
+          </a>
+        </div>
+
+        <button id="menuBtn" class="md:hidden text-white p-2">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav Overlay -->
+    <div
+      id="mobileNav"
+      class="mobile-nav fixed top-0 right-0 bottom-0 w-72 bg-black/90 backdrop-blur-xl z-[60] p-8 pt-20"
+    >
+      <button id="closeMenuBtn" class="absolute top-5 right-5 text-white p-2">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="flex flex-col gap-6">
+        <a
+          href="#about"
+          class="text-zinc-300 hover:text-white transition-colors text-base"
+          >Tentang</a
+        >
+        <a
+          href="#programs"
+          class="text-zinc-300 hover:text-white transition-colors text-base"
+          >Program</a
+        >
+        <a
+          href="#features"
+          class="text-zinc-300 hover:text-white transition-colors text-base"
+          >Keunggulan</a
+        >
+        <a
+          href="#testimonials"
+          class="text-zinc-300 hover:text-white transition-colors text-base"
+          >Testimoni</a
+        >
+        <a
+          href="#pricing"
+          class="text-zinc-300 hover:text-white transition-colors text-base"
+          >Harga</a
+        >
+        <a
+          href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20untuk%20mendaftar."
+          target="_blank"
+          class="wa-btn mt-4 px-6 py-3 rounded-xl text-white text-sm font-semibold text-center"
+        >
+          Chat WhatsApp
+        </a>
+      </div>
+    </div>
+    <!-- Mobile overlay backdrop -->
+    <div
+      id="mobileOverlay"
+      class="fixed inset-0 bg-black/50 z-[55] hidden"
+    ></div>
+
+    <!-- ==================== HERO ==================== -->
+    <section
+      id="hero"
+      class="relative min-h-screen flex items-center justify-center grid-bg pt-16 overflow-hidden"
+    >
+      <div
+        class="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-[100px] pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-orange-400/5 rounded-full blur-[80px] pointer-events-none"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 text-center relative z-10 py-20">
+        <div
+          class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange-500/20 bg-orange-500/5 mb-8"
+        >
+          <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+          <span
+            class="text-orange-400 text-xs font-medium tracking-wide uppercase"
+            >Pendaftaran Batch 2026 Dibuka!</span
+          >
+        </div>
+
+        <h1
+          class="reveal text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] max-w-4xl mx-auto"
+        >
+          <span class="gradient-text">Kuasai</span><br />
+          <span class="gradient-text-orange">Bahasa Inggris</span><br />
+          <span class="gradient-text">Dengan Percaya Diri</span>
+        </h1>
+
+        <p
+          class="reveal text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mt-8 leading-relaxed"
+        >
+          Dari pemula hingga mahir bersertifikat. Metode praktis, mentor
+          profesional, dan komunitas yang supportif.
+        </p>
+
+        <div
+          class="reveal flex flex-col sm:flex-row items-center justify-center gap-4 mt-12"
+        >
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20untuk%20mendaftar%20kursus%20bahasa%20Inggris."
+            target="_blank"
+            class="wa-btn px-8 py-4 rounded-xl text-white font-semibold text-base inline-flex items-center gap-3"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.348.447-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            Daftar via WhatsApp
+          </a>
+          <a
+            href="#programs"
+            class="px-8 py-4 rounded-xl border border-white/10 text-white font-medium text-base hover:bg-white/5 transition-all duration-300 inline-flex items-center gap-2"
+          >
+            Lihat Program
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div
+          class="reveal grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-20 max-w-3xl mx-auto"
+        >
+          <div class="stat-card glass-panel rounded-2xl p-5 md:p-6 text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text-orange">
+              5K+
+            </div>
+            <div class="text-zinc-500 text-xs md:text-sm mt-1">
+              Alumni Aktif
+            </div>
+          </div>
+          <div class="stat-card glass-panel rounded-2xl p-5 md:p-6 text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text-orange">
+              98%
+            </div>
+            <div class="text-zinc-500 text-xs md:text-sm mt-1">
+              Tingkat Kelulusan
+            </div>
+          </div>
+          <div class="stat-card glass-panel rounded-2xl p-5 md:p-6 text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text-orange">
+              50+
+            </div>
+            <div class="text-zinc-500 text-xs md:text-sm mt-1">Mentor Ahli</div>
+          </div>
+          <div class="stat-card glass-panel rounded-2xl p-5 md:p-6 text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text-orange">
+              4.9
+            </div>
+            <div class="flex items-center justify-center gap-1 mt-1">
+              <i
+                data-lucide="star"
+                class="w-3 h-3 md:w-4 md:h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <span class="text-zinc-500 text-xs md:text-sm">Rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <i data-lucide="chevron-down" class="w-5 h-5 text-zinc-600"></i>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="py-24 px-6 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+          <div class="reveal relative">
+            <div class="rounded-2xl overflow-hidden border border-white/5">
+              <img
+                src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Kelas LinguaPrime"
+                class="w-full h-[350px] md:h-[400px] object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#030304] via-transparent to-transparent"
+              ></div>
+            </div>
+            <div
+              class="absolute -bottom-4 -right-4 glass-panel rounded-xl p-4 flex items-center gap-3"
+              style="animation: float 3s ease-in-out infinite"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center"
+              >
+                <i data-lucide="award" class="w-5 h-5 text-orange-400"></i>
+              </div>
+              <div>
+                <div class="text-white font-semibold text-sm">
+                  Tersertifikasi
+                </div>
+                <div class="text-zinc-500 text-xs">Cambridge & TOEFL</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="reveal">
+              <span
+                class="text-orange-500 text-xs font-semibold tracking-widest uppercase"
+                >Tentang Kami</span
+              >
+              <h2
+                class="text-3xl md:text-5xl font-bold tracking-tight mt-4 gradient-text"
+              >
+                10 Tahun<br />Mengubah Hidup
+              </h2>
+            </div>
+            <p class="reveal text-zinc-400 leading-relaxed mt-6 text-base">
+              Sejak 2015, LinguaPrime telah membantu ribuan individu menguasai
+              bahasa Inggris dengan metode yang terbukti efektif. Kami percaya
+              setiap orang punya potensi untuk belajar bahasa asing — yang
+              diperlukan hanyalah metode yang tepat dan lingkungan yang
+              supportif.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+              <div class="reveal flex items-start gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <i data-lucide="check" class="w-4 h-4 text-orange-400"></i>
+                </div>
+                <div>
+                  <div class="text-white font-medium text-sm">
+                    Kurikulum Internasional
+                  </div>
+                  <div class="text-zinc-500 text-xs">
+                    Alignment dengan CEFR & Cambridge
+                  </div>
+                </div>
+              </div>
+              <div class="reveal flex items-start gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <i data-lucide="users" class="w-4 h-4 text-orange-400"></i>
+                </div>
+                <div>
+                  <div class="text-white font-medium text-sm">Kelas Kecil</div>
+                  <div class="text-zinc-500 text-xs">
+                    Maksimal 10 siswa per kelas
+                  </div>
+                </div>
+              </div>
+              <div class="reveal flex items-start gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <i data-lucide="globe" class="w-4 h-4 text-orange-400"></i>
+                </div>
+                <div>
+                  <div class="text-white font-medium text-sm">
+                    Native Speaker
+                  </div>
+                  <div class="text-zinc-500 text-xs">
+                    Mentor dari US, UK, & Australia
+                  </div>
+                </div>
+              </div>
+              <div class="reveal flex items-start gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <i data-lucide="clock" class="w-4 h-4 text-orange-400"></i>
+                </div>
+                <div>
+                  <div class="text-white font-medium text-sm">Fleksibel</div>
+                  <div class="text-zinc-500 text-xs">
+                    Jadwal yang bisa disesuaikan
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROGRAMS ==================== -->
+    <section id="programs" class="py-24 px-6 relative">
+      <div
+        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent"
+      ></div>
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <span
+            class="reveal text-orange-500 text-xs font-semibold tracking-widest uppercase"
+            >Program Kami</span
+          >
+          <h2
+            class="reveal text-3xl md:text-5xl font-bold tracking-tight mt-4 gradient-text"
+          >
+            Pilih Jenjang Kamu
+          </h2>
+          <p class="reveal text-zinc-400 mt-4 max-w-lg mx-auto">
+            Setiap program dirancang untuk memaksimalkan potensi belajar dengan
+            pendekatan yang terstruktur dan menyenangkan.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Kids -->
+          <div
+            class="reveal glass-panel glass-hover course-accent rounded-2xl p-8 group"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="baby" class="w-6 h-6 text-orange-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Kids Class</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              Usia 5–12 tahun. Belajar sambil bermain dengan gamifikasi, lagu,
+              dan cerita interaktif.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-orange-400 font-bold"
+                >Rp 350K<span class="text-zinc-500 text-xs font-normal"
+                  >/bulan</span
+                ></span
+              >
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20program%20Kids%20Class."
+                target="_blank"
+                class="text-sm text-zinc-400 hover:text-orange-400 transition flex items-center gap-1"
+              >
+                Daftar <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+          <!-- Teens -->
+          <div
+            class="reveal glass-panel glass-hover course-accent rounded-2xl p-8 group"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i
+                data-lucide="graduation-cap"
+                class="w-6 h-6 text-orange-400"
+              ></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Teens Class</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              Usia 13–17 tahun. Fokus conversation, grammar, & preparation ujian
+              internasional.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-orange-400 font-bold"
+                >Rp 450K<span class="text-zinc-500 text-xs font-normal"
+                  >/bulan</span
+                ></span
+              >
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20program%20Teens%20Class."
+                target="_blank"
+                class="text-sm text-zinc-400 hover:text-orange-400 transition flex items-center gap-1"
+              >
+                Daftar <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+          <!-- Business -->
+          <div
+            class="reveal glass-panel glass-hover course-accent rounded-2xl p-8 group"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="briefcase" class="w-6 h-6 text-orange-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Business English</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              Untuk profesional. Email, presentation, negotiation, & meeting
+              skill.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-orange-400 font-bold"
+                >Rp 600K<span class="text-zinc-500 text-xs font-normal"
+                  >/bulan</span
+                ></span
+              >
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20program%20Business%20English."
+                target="_blank"
+                class="text-sm text-zinc-400 hover:text-orange-400 transition flex items-center gap-1"
+              >
+                Daftar <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+          <!-- Conversation -->
+          <div
+            class="reveal glass-panel glass-hover course-accent rounded-2xl p-8 group"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="mic" class="w-6 h-6 text-orange-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Conversation</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              Fokus speaking & listening. Praktik dialog real-world scenario
+              dengan native speaker.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-orange-400 font-bold"
+                >Rp 500K<span class="text-zinc-500 text-xs font-normal"
+                  >/bulan</span
+                ></span
+              >
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20program%20Conversation."
+                target="_blank"
+                class="text-sm text-zinc-400 hover:text-orange-400 transition flex items-center gap-1"
+              >
+                Daftar <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+          <!-- IELTS -->
+          <div
+            class="reveal glass-panel glass-hover course-accent rounded-2xl p-8 group"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="plane" class="w-6 h-6 text-orange-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">IELTS Prep</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              Persiapan IELTS akademik & general. Target band 6.5+.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-orange-400 font-bold"
+                >Rp 750K<span class="text-zinc-500 text-xs font-normal"
+                  >/bulan</span
+                ></span
+              >
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20program%20IELTS%20Prep."
+                target="_blank"
+                class="text-sm text-zinc-400 hover:text-orange-400 transition flex items-center gap-1"
+              >
+                Daftar <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+          <!-- TOEFL -->
+          <div
+            class="reveal glass-panel glass-hover course-accent rounded-2xl p-8 group"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="file-text" class="w-6 h-6 text-orange-400"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">TOEFL Prep</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              Persiapan TOEFL iBT & PBT. Strategi & practice test intensif.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-orange-400 font-bold"
+                >Rp 700K<span class="text-zinc-500 text-xs font-normal"
+                  >/bulan</span
+                ></span
+              >
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20program%20TOEFL%20Prep."
+                target="_blank"
+                class="text-sm text-zinc-400 hover:text-orange-400 transition flex items-center gap-1"
+              >
+                Daftar <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES ==================== -->
+    <section id="features" class="py-24 px-6 relative">
+      <div
+        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent"
+      ></div>
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <span
+            class="reveal text-orange-500 text-xs font-semibold tracking-widest uppercase"
+            >Keunggulan</span
+          >
+          <h2
+            class="reveal text-3xl md:text-5xl font-bold tracking-tight mt-4 gradient-text"
+          >
+            Kenapa Pilih Kami?
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="reveal glass-panel glass-hover rounded-2xl p-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="target" class="w-5 h-5 text-orange-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Metode Terbukti</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              95% siswa mencapai target score dalam 3 bulan pertama. Kurikulum
+              berbasis riset terkini.
+            </p>
+          </div>
+          <div class="reveal glass-panel glass-hover rounded-2xl p-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="laptop" class="w-5 h-5 text-orange-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Belajar Hybrid</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Online via Zoom atau offline di center. Fleksibel sesuai kebutuhan
+              dan lokasi kamu.
+            </p>
+          </div>
+          <div class="reveal glass-panel glass-hover rounded-2xl p-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="refresh-cw" class="w-5 h-5 text-orange-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Lifetime Akses</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Akses materi rekaman selamanya. Ulang kelas tanpa biaya tambahan
+              jika belum merasa puas.
+            </p>
+          </div>
+          <div class="reveal glass-panel glass-hover rounded-2xl p-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mb-4"
+            >
+              <i
+                data-lucide="message-circle"
+                class="w-5 h-5 text-orange-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Mentoring 1-on-1</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Sesi privat bulanan dengan mentor untuk evaluasi progress dan
+              personalisasi jalur belajar.
+            </p>
+          </div>
+          <div class="reveal glass-panel glass-hover rounded-2xl p-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="shield-check" class="w-5 h-5 text-orange-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Garansi</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Uang kembali 100% jika tidak puas dalam 7 hari pertama. Tanpa
+              ribet.
+            </p>
+          </div>
+          <div class="reveal glass-panel glass-hover rounded-2xl p-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="trophy" class="w-5 h-5 text-orange-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Sertifikasi</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Sertifikat resmi diakui perusahaan multinasional. Tambah value CV
+              kamu!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section id="testimonials" class="py-24 px-6 relative">
+      <div
+        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent"
+      ></div>
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <span
+            class="reveal text-orange-500 text-xs font-semibold tracking-widest uppercase"
+            >Testimoni</span
+          >
+          <h2
+            class="reveal text-3xl md:text-5xl font-bold tracking-tight mt-4 gradient-text"
+          >
+            Kata Mereka
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="reveal testimonial-card glass-panel rounded-2xl p-8">
+            <div class="flex items-center gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+            </div>
+            <p class="text-zinc-300 text-sm leading-relaxed mb-6">
+              "Dalam 3 bulan, IELTS score naik dari 5.5 ke 7.0! Mentor sangat
+              supportive dan materinya terstruktur. Worth every penny!"
+            </p>
+            <div class="flex items-center gap-3">
+              <img
+                src="https://i.pravatar.cc/100?img=32"
+                alt="Sarah Amelia"
+                class="w-10 h-10 rounded-full object-cover"
+              />
+              <div>
+                <div class="text-white text-sm font-medium">Sarah Amelia</div>
+                <div class="text-zinc-500 text-xs">IELTS Prep · Band 7.0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal testimonial-card glass-panel rounded-2xl p-8">
+            <div class="flex items-center gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+            </div>
+            <p class="text-zinc-300 text-sm leading-relaxed mb-6">
+              "Buat kerja di perusahaan asing, skill English gue drastis
+              improve. Presentation & email writing jadi lebih pede."
+            </p>
+            <div class="flex items-center gap-3">
+              <img
+                src="https://i.pravatar.cc/100?img=11"
+                alt="Reza Pratama"
+                class="w-10 h-10 rounded-full object-cover"
+              />
+              <div>
+                <div class="text-white text-sm font-medium">Reza Pratama</div>
+                <div class="text-zinc-500 text-xs">Business English</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal testimonial-card glass-panel rounded-2xl p-8">
+            <div class="flex items-center gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-orange-400 fill-orange-400"
+              ></i>
+            </div>
+            <p class="text-zinc-300 text-sm leading-relaxed mb-6">
+              "Anak saya jadi lebih pede ngomong English. Cara ngajarannya fun
+              banget, bukan bikin stres. Recommended!"
+            </p>
+            <div class="flex items-center gap-3">
+              <img
+                src="https://i.pravatar.cc/100?img=5"
+                alt="Linda Wijaya"
+                class="w-10 h-10 rounded-full object-cover"
+              />
+              <div>
+                <div class="text-white text-sm font-medium">Linda Wijaya</div>
+                <div class="text-zinc-500 text-xs">Orang tua Kids Class</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING ==================== -->
+    <section id="pricing" class="py-24 px-6 relative">
+      <div
+        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent"
+      ></div>
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <span
+            class="reveal text-orange-500 text-xs font-semibold tracking-widest uppercase"
+            >Harga</span
+          >
+          <h2
+            class="reveal text-3xl md:text-5xl font-bold tracking-tight mt-4 gradient-text"
+          >
+            Investasi untuk Masa Depan
+          </h2>
+          <p class="reveal text-zinc-400 mt-4 max-w-md mx-auto">
+            Pilih paket yang paling cocok. Semua paket sudah termasuk materi,
+            sertifikat, dan akses komunitas.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- Starter -->
+          <div class="reveal glass-panel rounded-2xl p-8 flex flex-col">
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-white">Starter</h3>
+              <p class="text-zinc-500 text-sm mt-1">Cocok untuk pemula</p>
+            </div>
+            <div class="mb-6">
+              <span class="text-4xl font-bold text-white">Rp350K</span>
+              <span class="text-zinc-500 text-sm">/bulan</span>
+            </div>
+            <ul class="space-y-3 mb-8 flex-1">
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >2x pertemuan/minggu
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Kelas grup (maks 10)
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Akses materi digital
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Sertifikat penyelesaian
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-500">
+                <i data-lucide="x" class="w-4 h-4 flex-shrink-0"></i>Mentoring
+                1-on-1
+              </li>
+            </ul>
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20paket%20Starter%20Rp350K%2Fbulan."
+              target="_blank"
+              class="w-full py-3 rounded-xl border border-white/10 text-white text-sm font-medium text-center hover:bg-white/5 transition-all duration-300 block"
+            >
+              Pilih Starter
+            </a>
+          </div>
+
+          <!-- Pro -->
+          <div
+            class="reveal glass-panel popular-glow rounded-2xl p-8 flex flex-col relative"
+            style="border-color: rgba(249, 115, 22, 0.3)"
+          >
+            <div
+              class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full text-xs font-semibold text-white whitespace-nowrap"
+            >
+              Paling Populer
+            </div>
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-white">Pro</h3>
+              <p class="text-zinc-500 text-sm mt-1">Untuk hasil maksimal</p>
+            </div>
+            <div class="mb-6">
+              <span class="text-4xl font-bold gradient-text-orange"
+                >Rp600K</span
+              >
+              <span class="text-zinc-500 text-sm">/bulan</span>
+            </div>
+            <ul class="space-y-3 mb-8 flex-1">
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >3x pertemuan/minggu
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Kelas grup (maks 6)
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Akses materi + rekaman
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Sertifikat internasional
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >1x mentoring 1-on-1/bulan
+              </li>
+            </ul>
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20paket%20Pro%20Rp600K%2Fbulan."
+              target="_blank"
+              class="wa-btn w-full py-3 rounded-xl text-white text-sm font-semibold text-center block"
+            >
+              Pilih Pro
+            </a>
+          </div>
+
+          <!-- Premium -->
+          <div class="reveal glass-panel rounded-2xl p-8 flex flex-col">
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-white">Premium</h3>
+              <p class="text-zinc-500 text-sm mt-1">Pengalaman eksklusif</p>
+            </div>
+            <div class="mb-6">
+              <span class="text-4xl font-bold text-white">Rp1.2Jt</span>
+              <span class="text-zinc-500 text-sm">/bulan</span>
+            </div>
+            <ul class="space-y-3 mb-8 flex-1">
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >5x pertemuan/minggu
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Kelas privat (1-on-1)
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Akses semua materi + rekaman
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Sertifikat + prep test
+              </li>
+              <li class="flex items-center gap-2 text-sm text-zinc-300">
+                <i
+                  data-lucide="check"
+                  class="w-4 h-4 text-orange-400 flex-shrink-0"
+                ></i
+                >Mentoring unlimited
+              </li>
+            </ul>
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20paket%20Premium%20Rp1.2Jt%2Fbulan."
+              target="_blank"
+              class="w-full py-3 rounded-xl border border-white/10 text-white text-sm font-medium text-center hover:bg-white/5 transition-all duration-300 block"
+            >
+              Pilih Premium
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA PROMO ==================== -->
+    <section class="py-24 px-6 relative">
+      <div
+        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent"
+      ></div>
+      <div class="max-w-4xl mx-auto text-center">
+        <div
+          class="reveal glass-panel rounded-3xl p-10 md:p-16 relative overflow-hidden"
+        >
+          <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[100px] pointer-events-none"
+          ></div>
+          <div class="relative z-10">
+            <div
+              class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange-500/20 bg-orange-500/5 mb-6"
+            >
+              <i data-lucide="sparkles" class="w-3 h-3 text-orange-400"></i>
+              <span class="text-orange-400 text-xs font-medium tracking-wide"
+                >PROMO TERBATAS</span
+              >
+            </div>
+            <h2
+              class="text-3xl md:text-5xl font-bold tracking-tight gradient-text"
+            >
+              Diskon 30%<br />Pendaftar Pertama!
+            </h2>
+            <p class="text-zinc-400 mt-4 max-w-lg mx-auto">
+              Jangan sia-siakan kesempatan. Daftar sekarang dan dapatkan diskon
+              spesial untuk batch Juni 2026.
+            </p>
+
+            <div
+              class="flex items-center justify-center gap-3 md:gap-4 mt-8 mb-8"
+            >
+              <div class="text-center">
+                <div
+                  id="countdown-days"
+                  class="text-2xl md:text-3xl font-bold text-white"
+                >
+                  07
+                </div>
+                <div class="text-zinc-500 text-xs mt-1">Hari</div>
+              </div>
+              <span class="text-zinc-600 text-2xl font-light">:</span>
+              <div class="text-center">
+                <div
+                  id="countdown-hours"
+                  class="text-2xl md:text-3xl font-bold text-white"
+                >
+                  12
+                </div>
+                <div class="text-zinc-500 text-xs mt-1">Jam</div>
+              </div>
+              <span class="text-zinc-600 text-2xl font-light">:</span>
+              <div class="text-center">
+                <div
+                  id="countdown-mins"
+                  class="text-2xl md:text-3xl font-bold text-white"
+                >
+                  45
+                </div>
+                <div class="text-zinc-500 text-xs mt-1">Menit</div>
+              </div>
+              <span class="text-zinc-600 text-2xl font-light">:</span>
+              <div class="text-center">
+                <div
+                  id="countdown-secs"
+                  class="text-2xl md:text-3xl font-bold text-orange-500"
+                >
+                  00
+                </div>
+                <div class="text-zinc-500 text-xs mt-1">Detik</div>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20mau%20klaim%20diskon%2030%25%20untuk%20pendaftaran%20sekarang!"
+              target="_blank"
+              class="wa-btn inline-flex items-center gap-3 px-10 py-4 rounded-xl text-white font-semibold text-base"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.348.447-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              Klaim Diskon 30% Sekarang
+            </a>
+            <p class="text-zinc-600 text-xs mt-4">
+              *Hanya berlaku untuk 50 pendaftar pertama
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="py-24 px-6 relative">
+      <div
+        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent"
+      ></div>
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-16">
+          <span
+            class="reveal text-orange-500 text-xs font-semibold tracking-widest uppercase"
+            >FAQ</span
+          >
+          <h2
+            class="reveal text-3xl md:text-5xl font-bold tracking-tight mt-4 gradient-text"
+          >
+            Pertanyaan Umum
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="reveal glass-panel rounded-2xl overflow-hidden">
+            <button
+              class="faq-btn w-full text-left p-6 flex items-center justify-between"
+              onclick="toggleFaq(this)"
+            >
+              <span class="text-white font-medium text-sm pr-4"
+                >Berapa lama durasi satu program?</span
+              >
+              <i
+                data-lucide="chevron-down"
+                class="w-4 h-4 text-zinc-400 transition-transform duration-300 faq-icon flex-shrink-0"
+              ></i>
+            </button>
+            <div
+              class="faq-content px-6 max-h-0 overflow-hidden transition-all duration-300"
+            >
+              <p class="text-zinc-400 text-sm leading-relaxed pb-6">
+                Umumnya 3–6 bulan tergantung program dan level awal. Untuk
+                IELTS/TOEFL Prep biasanya 3 bulan intensif. Kamu bisa diskusi
+                lebih lanjut via WhatsApp untuk rekomendasi yang tepat.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal glass-panel rounded-2xl overflow-hidden">
+            <button
+              class="faq-btn w-full text-left p-6 flex items-center justify-between"
+              onclick="toggleFaq(this)"
+            >
+              <span class="text-white font-medium text-sm pr-4"
+                >Apakah ada kelas online?</span
+              >
+              <i
+                data-lucide="chevron-down"
+                class="w-4 h-4 text-zinc-400 transition-transform duration-300 faq-icon flex-shrink-0"
+              ></i>
+            </button>
+            <div
+              class="faq-content px-6 max-h-0 overflow-hidden transition-all duration-300"
+            >
+              <p class="text-zinc-400 text-sm leading-relaxed pb-6">
+                Ya! Semua program tersedia online via Zoom dan offline di center
+                kami. Kamu bisa mix sesuai kebutuhan.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal glass-panel rounded-2xl overflow-hidden">
+            <button
+              class="faq-btn w-full text-left p-6 flex items-center justify-between"
+              onclick="toggleFaq(this)"
+            >
+              <span class="text-white font-medium text-sm pr-4"
+                >Bagaimana cara pembayaran?</span
+              >
+              <i
+                data-lucide="chevron-down"
+                class="w-4 h-4 text-zinc-400 transition-transform duration-300 faq-icon flex-shrink-0"
+              ></i>
+            </button>
+            <div
+              class="faq-content px-6 max-h-0 overflow-hidden transition-all duration-300"
+            >
+              <p class="text-zinc-400 text-sm leading-relaxed pb-6">
+                Pembayaran via transfer bank (BCA, Mandiri, BNI), e-wallet
+                (GoPay, OVO, DANA), atau cicilan 0% untuk kartu kredit. Setelah
+                bayar, langsung konfirmasi via WhatsApp dan kamu bisa mulai
+                kelas!
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal glass-panel rounded-2xl overflow-hidden">
+            <button
+              class="faq-btn w-full text-left p-6 flex items-center justify-between"
+              onclick="toggleFaq(this)"
+            >
+              <span class="text-white font-medium text-sm pr-4"
+                >Kalau tidak puas bisa refund?</span
+              >
+              <i
+                data-lucide="chevron-down"
+                class="w-4 h-4 text-zinc-400 transition-transform duration-300 faq-icon flex-shrink-0"
+              ></i>
+            </button>
+            <div
+              class="faq-content px-6 max-h-0 overflow-hidden transition-all duration-300"
+            >
+              <p class="text-zinc-400 text-sm leading-relaxed pb-6">
+                Tentu! Ada garansi 7 hari uang kembali 100% jika tidak puas.
+                Kami percaya kualitas program kami.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal glass-panel rounded-2xl overflow-hidden">
+            <button
+              class="faq-btn w-full text-left p-6 flex items-center justify-between"
+              onclick="toggleFaq(this)"
+            >
+              <span class="text-white font-medium text-sm pr-4"
+                >Apakah ada tes penempatan?</span
+              >
+              <i
+                data-lucide="chevron-down"
+                class="w-4 h-4 text-zinc-400 transition-transform duration-300 faq-icon flex-shrink-0"
+              ></i>
+            </button>
+            <div
+              class="faq-content px-6 max-h-0 overflow-hidden transition-all duration-300"
+            >
+              <p class="text-zinc-400 text-sm leading-relaxed pb-6">
+                Ya, sebelum mulai kamu akan ikut placement test gratis untuk
+                menentukan level. Jadi kamu masuk di kelas yang tepat sesuai
+                kemampuanmu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="py-24 px-6 relative">
+      <div
+        class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent"
+      ></div>
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span
+            class="reveal text-orange-500 text-xs font-semibold tracking-widest uppercase"
+            >Hubungi Kami</span
+          >
+          <h2
+            class="reveal text-3xl md:text-5xl font-bold tracking-tight mt-4 gradient-text"
+          >
+            Mulai Perjalanan<br />English Kamu
+          </h2>
+          <p class="reveal text-zinc-400 mt-6 leading-relaxed">
+            Masih ragu atau punya pertanyaan? Langsung chat via WhatsApp atau
+            kunjungi center kami. Tim siap membantu 24/7!
+          </p>
+
+          <div class="space-y-6 mt-8">
+            <div class="reveal flex items-center gap-4">
+              <div
+                class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0"
+              >
+                <i data-lucide="map-pin" class="w-5 h-5 text-orange-400"></i>
+              </div>
+              <div>
+                <div class="text-white text-sm font-medium">Alamat</div>
+                <div class="text-zinc-400 text-sm">
+                  Jl. Sudirman No. 123, Jakarta Selatan
+                </div>
+              </div>
+            </div>
+            <div class="reveal flex items-center gap-4">
+              <div
+                class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0"
+              >
+                <i data-lucide="phone" class="w-5 h-5 text-orange-400"></i>
+              </div>
+              <div>
+                <div class="text-white text-sm font-medium">Telepon</div>
+                <div class="text-zinc-400 text-sm">+62 812-3456-7890</div>
+              </div>
+            </div>
+            <div class="reveal flex items-center gap-4">
+              <div
+                class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0"
+              >
+                <i data-lucide="mail" class="w-5 h-5 text-orange-400"></i>
+              </div>
+              <div>
+                <div class="text-white text-sm font-medium">Email</div>
+                <div class="text-zinc-400 text-sm">hello@linguaprime.id</div>
+              </div>
+            </div>
+            <div class="reveal flex items-center gap-4">
+              <div
+                class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0"
+              >
+                <i data-lucide="clock" class="w-5 h-5 text-orange-400"></i>
+              </div>
+              <div>
+                <div class="text-white text-sm font-medium">
+                  Jam Operasional
+                </div>
+                <div class="text-zinc-400 text-sm">
+                  Sen–Sab: 08.00–21.00 WIB
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal relative">
+          <div
+            class="glass-panel rounded-2xl overflow-hidden h-[350px] md:h-[400px] relative"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1753351056236-9b5d333dcc40?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="LinguaPrime Center"
+              class="w-full h-full object-cover opacity-50"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#030304] via-transparent to-transparent"
+            ></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20ingin%20kunjungi%20center."
+                target="_blank"
+                class="wa-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-medium"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.348.447-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                Kunjungi Center
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-white/5 py-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          <div>
+            <a href="#hero" class="flex items-center gap-2 mb-4">
+              <div
+                class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center"
+              >
+                <span class="text-white font-bold text-sm">L</span>
+              </div>
+              <span class="text-white font-semibold text-lg tracking-tight"
+                >Lingua<span class="text-orange-500">Prime</span></span
+              >
+            </a>
+            <p class="text-zinc-500 text-sm leading-relaxed">
+              Membuka dunia lewat bahasa. Kursus Inggris terpercaya sejak 2015.
+            </p>
+            <!-- <div class="flex items-center gap-3 mt-6">
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-orange-500/20 transition-colors duration-150">
+              <i data-lucide="instagram" class="w-4 h-4 text-zinc-400"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-orange-500/20 transition-colors duration-150">
+              <i data-lucide="youtube" class="w-4 h-4 text-zinc-400"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-orange-500/20 transition-colors duration-150">
+              <i data-lucide="twitter" class="w-4 h-4 text-zinc-400"></i>
+            </a>
+          </div> -->
+          </div>
+
+          <div>
+            <h4 class="text-white font-semibold text-sm mb-4">Program</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#programs"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >Kids Class</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#programs"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >Teens Class</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#programs"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >Business English</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#programs"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >IELTS Prep</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#programs"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >TOEFL Prep</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-semibold text-sm mb-4">Perusahaan</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#about"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >Tentang</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#testimonials"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >Testimoni</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#pricing"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >Harga</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-zinc-500 text-sm hover:text-orange-400 transition-colors"
+                  >Kontak</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-semibold text-sm mb-4">Newsletter</h4>
+            <p class="text-zinc-500 text-sm mb-4">
+              Dapat tips & promo terbaru.
+            </p>
+            <form
+              id="newsletter-form"
+              class="flex gap-2"
+              onsubmit="handleNewsletter(event)"
+            >
+              <input
+                type="email"
+                placeholder="Email kamu"
+                required
+                class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-orange-500/50 transition-colors"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-sm font-medium transition-colors"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <p class="text-zinc-600 text-xs">
+            &copy; 2026 LinguaPrime. All rights reserved.
+          </p>
+          <div class="flex items-center gap-6">
+            <a
+              href="#"
+              class="text-zinc-600 text-xs hover:text-zinc-400 transition-colors"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-zinc-600 text-xs hover:text-zinc-400 transition-colors"
+              >Terms of Service</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP ==================== -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20LinguaPrime!%20Saya%20tertarik%20kursus%20bahasa%20Inggris."
+      target="_blank"
+      class="fixed bottom-6 right-6 z-50 wa-float w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 group"
+    >
+      <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.348.447-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+      <span
+        class="absolute -top-10 right-0 bg-white text-black text-xs font-medium px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-lg"
+        >Chat kami!</span
+      >
+    </a>
+
+    <!-- ==================== TOAST ==================== -->
+    <div
+      id="toast"
+      class="toast fixed bottom-24 right-6 z-50 glass-panel rounded-xl p-4 flex items-center gap-3 max-w-sm"
+    >
+      <div
+        class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0"
+      >
+        <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+      </div>
+      <div>
+        <div class="text-white text-sm font-medium" id="toast-title">
+          Berhasil!
+        </div>
+        <div class="text-zinc-400 text-xs" id="toast-message">
+          Pesan terkirim
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+      // Init Lucide Icons
+      lucide.createIcons();
+
+      // ===== NAVBAR SCROLL EFFECT =====
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.pageYOffset > 50) {
+          navbar.style.background = "rgba(3, 3, 4, 0.85)";
+          navbar.style.backdropFilter = "blur(12px)";
+          navbar.style.borderBottom = "1px solid rgba(255,255,255,0.05)";
+        } else {
+          navbar.style.background = "transparent";
+          navbar.style.backdropFilter = "none";
+          navbar.style.borderBottom = "none";
+        }
+      });
+
+      // ===== MOBILE NAV =====
+      const menuBtn = document.getElementById("menuBtn");
+      const closeMenuBtn = document.getElementById("closeMenuBtn");
+      const mobileNav = document.getElementById("mobileNav");
+      const mobileOverlay = document.getElementById("mobileOverlay");
+
+      function openMenu() {
+        mobileNav.classList.add("open");
+        mobileOverlay.classList.remove("hidden");
+      }
+      function closeMenu() {
+        mobileNav.classList.remove("open");
+        mobileOverlay.classList.add("hidden");
+      }
+
+      menuBtn.addEventListener("click", openMenu);
+      closeMenuBtn.addEventListener("click", closeMenu);
+      mobileOverlay.addEventListener("click", closeMenu);
+
+      mobileNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      // ===== GSAP ANIMATIONS =====
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.utils.toArray(".reveal").forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              toggleActions: "play none none none",
+            },
+            delay: (i % 3) * 0.1,
+          },
+        );
+      });
+
+      // ===== COUNTDOWN TIMER =====
+      function updateCountdown() {
+        const now = new Date();
+        const target = new Date(
+          now.getFullYear(),
+          now.getMonth() + 1,
+          0,
+          23,
+          59,
+          59,
+        );
+        const diff = target - now;
+        if (diff <= 0) return;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown-days").textContent = String(
+          days,
+        ).padStart(2, "0");
+        document.getElementById("countdown-hours").textContent = String(
+          hours,
+        ).padStart(2, "0");
+        document.getElementById("countdown-mins").textContent = String(
+          mins,
+        ).padStart(2, "0");
+        document.getElementById("countdown-secs").textContent = String(
+          secs,
+        ).padStart(2, "0");
+      }
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      // ===== FAQ ACCORDION =====
+      function toggleFaq(btn) {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector(".faq-icon");
+        const isOpen =
+          content.style.maxHeight && content.style.maxHeight !== "0px";
+
+        // Close all
+        document.querySelectorAll(".faq-content").forEach((c) => {
+          c.style.maxHeight = "0px";
+        });
+        document.querySelectorAll(".faq-icon").forEach((i) => {
+          i.style.transform = "rotate(0deg)";
+        });
+
+        if (!isOpen) {
+          content.style.maxHeight = content.scrollHeight + "px";
+          icon.style.transform = "rotate(180deg)";
+        }
+      }
+
+      // ===== TOAST =====
+      function showToast(title, message) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-title").textContent = title;
+        document.getElementById("toast-message").textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      // ===== NEWSLETTER =====
+      function handleNewsletter(e) {
+        e.preventDefault();
+        const input = e.target.querySelector("input");
+        showToast("Berhasil!", "Newsletter terkirim ke " + input.value);
+        input.value = "";
+      }
+
+      // ===== ACTIVE NAV LINK =====
+      const sections = document.querySelectorAll("section[id]");
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const top = section.offsetTop - 100;
+          if (pageYOffset >= top) current = section.getAttribute("id");
+        });
+        document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
+          link.classList.remove("text-white");
+          link.classList.add("text-zinc-400");
+          if (link.getAttribute("href") === "#" + current) {
+            link.classList.remove("text-zinc-400");
+            link.classList.add("text-white");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
